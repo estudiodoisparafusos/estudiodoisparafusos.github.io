@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dois Parafusos: apps e jogos bem montados</title>
+<meta name="description" content="Estúdio de dois amigos. Fazemos o Sessão, o diário de filmes do casal, e o JellyBrain, o game show da vergonha. Entre na lista e teste antes de todo mundo.">
+<meta name="theme-color" content="#1b46d1">
+<meta property="og:title" content="Dois Parafusos">
+<meta property="og:description" content="Apps e jogos bem montados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Dois Parafusos">
+<meta property="og:url" content="https://estudiodoisparafusos.github.io/">
+<meta property="og:image" content="https://estudiodoisparafusos.github.io/img/link.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dois Parafusos: apps e jogos bem montados">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://estudiodoisparafusos.github.io/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT@0,144,700,100;1,144,700,100&family=Lilita+One&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="pula" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="barra" id="barra">
+  <a class="logo" href="#topo" aria-label="Dois Parafusos, voltar ao começo"><svg id="logo" viewBox="0 0 134 64" aria-hidden="true"></svg><span aria-hidden="true">Dois Parafusos</span></a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#sessao"><i class="furo"></i>Sessão</a>
+    <a href="#jellybrain"><i class="furo"></i>JellyBrain</a>
+    <a href="#quem"><i class="furo"></i>Quem faz</a>
+  </nav>
+  <a class="bt bt-claro" href="#testar"><i class="furo"></i>Quero testar</a>
+  <button class="abre-menu" id="abre-menu" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg><span class="so-leitor">Menu</span></button>
+  <div class="rosca" id="rosca" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"></svg></div>
+</header>
+
+<section class="topo" id="topo" aria-label="Começo">
+  <h1 class="nome" aria-label="Dois Parafusos">
+    <span class="linha"><span aria-hidden="true">D</span><button class="vaga" id="vaga-cruz" type="button" aria-label="Cutucar a Cruz, o parafuso dos apps"></button><span aria-hidden="true">is</span></span>
+    <span class="linha"><span aria-hidden="true">Parafus</span><button class="vaga" id="vaga-fenda" type="button" aria-label="Cutucar a Fenda, o parafuso dos jogos"></button><span aria-hidden="true">s</span></span>
+  </h1>
+  <div class="abre">
+    <p class="frase">Apps e jogos bem montados, por dois amigos com um parafuso a menos cada.</p>
+    <p class="botoes"><a class="bt bt-laranja" href="#sessao">Ver os projetos</a><button class="bt bt-linha" type="button" data-trailer="estudio">Conheça o estúdio</button></p>
+  </div>
+  <button class="solto" data-solto="1" type="button" aria-label="Parafuso solto"></button>
+</section>
+
+<main id="conteudo">
+
+<section class="sessao" id="sessao" aria-labelledby="t-sessao">
+  <div class="sessao-txt">
+    <h2 id="t-sessao"><i>Sessão</i></h2>
+    <p class="lema">O diário de filmes do casal.</p>
+    <div class="cenas" role="group" aria-label="O que dá para fazer no Sessão">
+      <button type="button" aria-pressed="true" data-cena="roleta"><u></u><b>Girem a roleta</b><span>Não sabem o que ver? Ela sorteia um filme da lista de vocês.</span></button>
+      <button type="button" aria-pressed="false" data-cena="match"><u></u><b>Votem em segredo</b><span>Cada um escolhe sem o outro ver. Se os dois querem o mesmo filme, dá match.</span></button>
+      <button type="button" aria-pressed="false" data-cena="nota"><u></u><b>Cada um dá a sua nota</b><span>E o app mostra se vocês combinaram ou se vai ter discussão.</span></button>
+      <button type="button" aria-pressed="false" data-cena="acervo"><u></u><b>Guardem a noite</b><span>O filme, a data e a frase de cada um viram a cinemateca de vocês.</span></button>
+    </div>
+    <p class="estado">Grátis. Em breve para Android.</p>
+    <p class="botoes"><a class="bt bt-creme" href="#testar" data-quer="sessao">Quero testar o Sessão</a><button class="bt bt-linha" type="button" data-trailer="sessao">Ver o trailer</button></p>
+  </div>
+  <div class="aparelho">
+    <div class="fone"><video id="tela" muted playsinline preload="none" poster="midia/roleta.jpg" aria-label="Tela do Sessão com a roleta de filmes girando"></video></div>
+    <button class="lumi" id="lumi" type="button" aria-label="Cutucar o Lumi, o mascote do Sessão"><img src="img/lumi-curioso.webp" width="560" height="560" alt=""></button>
+    <button class="pausa" id="pausa" type="button" aria-label="Pausar as telas"></button>
+  </div>
+  <div class="plateia">
+    <div class="fileira"></div>
+    <svg class="espectador" data-lugar="cruz" viewBox="40 0 240 306" aria-hidden="true"></svg>
+    <svg class="espectador espectador-dir" data-lugar="fenda" viewBox="40 0 240 306" aria-hidden="true"></svg>
+    <div class="fileira fileira-frente"></div>
+    <button class="balde" id="balde" type="button" aria-label="Mexer na pipoca"></button>
+    <button class="solto" data-solto="2" type="button" aria-label="Parafuso solto"></button>
+  </div>
+</section>
+
+<section class="jelly" id="jellybrain" aria-labelledby="t-jelly">
+  <svg class="escorre" id="escorre" viewBox="0 0 1920 230" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <button class="solto" data-solto="3" type="button" aria-label="Parafuso solto"></button>
+  <div class="jelly-txt">
+    <h2 id="t-jelly" aria-label="JellyBrain"><span class="jb" aria-hidden="true"><img class="cerebro" id="cerebro" src="img/jb-cerebro.webp" alt=""><img src="img/jb-1.webp" alt=""><img src="img/jb-2.webp" alt=""><img src="img/jb-3.webp" alt=""></span></h2>
+    <p class="grito">O game show da vergonha!</p>
+    <div class="placa">
+      <p>Perguntas valendo ponto, para até quatro pessoas. Quem erra leva castigo. Se faltar gente, os bots completam a mesa.</p>
+      <p>Em desenvolvimento para Windows e Android.</p>
+    </div>
+    <p class="botoes"><a class="bt bt-amarelo" href="#testar" data-quer="jellybrain">Quero testar o JellyBrain</a><button class="bt bt-escuro" type="button" data-trailer="jellybrain">Ver o trailer</button></p>
+  </div>
+  <div class="palco">
+    <div class="tv"><video id="jogo" muted playsinline preload="none" poster="midia/jogo.jpg" aria-label="Partida de JellyBrain gravada com bots"></video><svg class="cortina" id="cortina" viewBox="0 0 1920 1500" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="painel">
+      <svg class="torcida" data-torcida="cruz" viewBox="40 0 240 306" aria-hidden="true"></svg>
+      <button class="nao" id="nao" type="button" aria-describedby="aviso"><span class="nao-base"></span><span class="nao-topo"></span><span class="so-leitor">Apertar o botão vermelho</span></button>
+      <svg class="torcida" data-torcida="fenda" viewBox="40 0 240 306" aria-hidden="true"></svg>
+      <p class="aviso" id="aviso" role="status">Não aperte</p>
+    </div>
+  </div>
+</section>
+
+<section class="quem" id="quem" aria-labelledby="t-quem">
+  <h2 id="t-quem">Quem aperta os parafusos</h2>
+  <button class="solto" data-solto="4" type="button" aria-label="Parafuso solto"></button>
+  <div class="lado lado-cruz"><button class="gente" type="button" aria-label="Pedir para a Cruz medir de novo"><svg data-quem="cruz" viewBox="40 0 240 306" aria-hidden="true"></svg></button><div><h3>Natanael<span class="trena" id="trena" aria-hidden="true"></span></h3><p>Faz os apps. Mede duas vezes antes de cortar.</p></div></div>
+  <div class="lado lado-fenda"><button class="gente" type="button" aria-label="Dar um susto na Fenda"><svg data-quem="fenda" viewBox="40 0 240 306" aria-hidden="true"></svg></button><div><h3>Matheus</h3><p>Faz os jogos. Testa no susto e ri do erro.</p></div></div>
+</section>
+
+<section class="testar" id="testar" aria-labelledby="t-testar">
+  <div class="convite">
+    <h2 id="t-testar">Ajude a achar o parafuso solto</h2>
+    <p>Procuramos gente para usar antes de todo mundo e contar o que quebrou. Não custa nada.</p>
+    <div class="cracha-lugar">
+      <svg class="prego" id="prego" viewBox="0 0 64 64" aria-hidden="true"></svg>
+      <div class="cracha" id="cracha">
+        <div class="fita"></div>
+        <div class="cartao">
+          <div class="fenda-cartao"></div>
+          <p class="cartao-topo">Dois Parafusos</p>
+          <div class="foto" id="foto"><svg viewBox="40 0 240 306" aria-hidden="true"></svg></div>
+          <p class="cartao-nome" id="c-nome">Seu nome aqui</p>
+          <p class="cartao-testa" id="c-testa">Testa: falta escolher</p>
+          <div class="carimbo" id="carimbo" aria-hidden="true">Na lista</div>
+        </div>
+      </div>
+      <button class="bt bt-linha" type="button" id="troca">Trocar a cabeça</button>
+    </div>
+  </div>
+  <div class="ficha">
+    <svg class="espia" data-espia="cruz" viewBox="40 0 240 306" aria-hidden="true"></svg><svg class="espia espia-dir" data-espia="fenda" viewBox="40 0 240 306" aria-hidden="true"></svg>
+    <div class="papel" id="papel">
+    <svg class="aperto" data-aperto="quer" viewBox="0 0 64 64" aria-hidden="true"></svg><svg class="aperto" data-aperto="nome" viewBox="0 0 64 64" aria-hidden="true"></svg><svg class="aperto" data-aperto="email" viewBox="0 0 64 64" aria-hidden="true"></svg><svg class="aperto" data-aperto="aceite" viewBox="0 0 64 64" aria-hidden="true"></svg>
+    <form id="lista" novalidate>
+      <fieldset aria-describedby="e-quer">
+        <legend>O que você quer testar?</legend>
+        <div class="opcoes">
+        <label class="opcao opcao-sessao"><input type="checkbox" name="quer" value="sessao"><img src="img/lumi-segurando_pipoca.webp" alt=""><span><b>Sessão</b> Celular Android</span></label>
+        <label class="opcao opcao-jelly"><input type="checkbox" name="quer" value="jellybrain"><img src="img/jb-cerebro.webp" alt=""><span><b>JellyBrain</b> Computador com Windows</span></label>
+        </div>
+        <p class="erro" id="e-quer"></p>
+      </fieldset>
+      <div class="campo"><label for="nome">Como te chamamos?</label><input id="nome" name="nome" autocomplete="given-name" maxlength="60" aria-describedby="e-nome"><p class="erro" id="e-nome"></p></div>
+      <div class="campo"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="d-email e-email"><p class="dica" id="d-email" hidden>Para o Sessão, use o e-mail da conta Google do seu celular. É por ele que a Play Store libera o teste.</p><p class="erro" id="e-email"></p></div>
+      <div class="pote" aria-hidden="true"><label>Não preencha <input name="site" tabindex="-1" autocomplete="off"></label></div>
+      <div class="campo"><label class="aceite"><input type="checkbox" id="aceite" name="aceite" aria-describedby="e-aceite"><span>Tenho 18 anos ou mais e aceito receber e-mails sobre o teste. <a href="privacidade.html">Como cuidamos dos seus dados</a></span></label><p class="erro" id="e-aceite"></p></div>
+      <p class="faltam" id="faltam">Aperte os quatro parafusos da ficha para entrar.</p>
+      <button class="bt bt-laranja bt-largo" type="submit" id="enviar">Entrar na lista</button>
+      <p class="erro erro-geral" id="e-geral" role="alert"></p>
+    </form>
+    <div class="feito" id="feito" tabindex="-1" hidden>
+      <svg class="cara" id="cara" viewBox="20 50 280 240" aria-hidden="true"></svg>
+      <h3>Pronto, você está na lista</h3>
+      <p id="feito-txt"></p>
+      <p id="feito-par">Vão testar o Sessão em casal? Cada um entra na lista com o próprio e-mail.</p>
+      <button class="bt bt-laranja" type="button" id="salvar">Salvar meu crachá</button>
+      <button class="bt bt-azul" type="button" id="outro">Colocar outra pessoa</button>
+    </div>
+    </div>
+  </div>
+  <div class="depois">
+    <ol>
+      <li><b>Você entra na lista.</b> Leva menos de um minuto.</li>
+      <li><b>O convite chega por <span class="junto">e-mail</span>.</b> O teste do Sessão está previsto para fevereiro de 2027. O do JellyBrain ainda não tem data.</li>
+      <li><b>Você usa e conta o que achou.</b> No Sessão, a loja pede que você fique no teste por 14 dias seguidos.</li>
+    </ol>
+    <div class="caca"><p id="caca" role="status">Vale treinar: deixamos cinco parafusos soltos neste site.</p><div class="furos" id="furos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <button class="soneca" id="soneca" type="button" aria-label="Acordar a dupla"><svg data-dorme="cruz" viewBox="40 0 240 306" aria-hidden="true"></svg><svg data-dorme="fenda" viewBox="40 0 240 306" aria-hidden="true"></svg><span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span></button>
+  <div><p class="marca">Dois Parafusos</p><p>Apps e jogos bem montados.</p></div>
+  <a class="bt bt-claro siga" href="https://www.tiktok.com/@doisparafusos" target="_blank" rel="noopener">Siga no TikTok</a>
+  <p class="nota">Os filmes que aparecem nas telas do Sessão são inventados. <a href="privacidade.html">Privacidade</a><br><button class="parar" id="parar" type="button">Parar os personagens</button></p>
+  <button class="solto" data-solto="5" type="button" aria-label="Parafuso solto"></button>
+</footer>
+
+<dialog class="cine" id="cine" aria-label="Trailer"><button class="fecha" type="button" id="fecha" aria-label="Fechar o trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button><video id="trailer" controls playsinline preload="none"></video></dialog>
+
+<script src="config.js"></script>
+<script src="som.js"></script>
+<script src="personagens.js"></script>
+<script src="lumi.js"></script>
+<script src="vida.js"></script>
+<script src="passagens.js"></script>
+<script src="site.js"></script>
+<script src="barra.js"></script>
+<script src="cracha.js"></script>
+</body>
+</html>

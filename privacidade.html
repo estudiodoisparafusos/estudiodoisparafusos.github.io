@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade | Dois Parafusos</title>
+<link rel="canonical" href="https://estudiodoisparafusos.github.io/privacidade.html">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Unbounded:wght@800&display=swap"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main class="texto">
+<p><a href="index.html">Voltar para a Dois Parafusos</a></p>
+<h1>Como cuidamos dos seus dados</h1>
+<p>Esta página vale para a lista de testadores deste site. O Sessão tem a própria política, dentro do app.</p>
+<h2>O que guardamos</h2>
+<p>O nome ou apelido que você escreveu, o seu e-mail, o que você quer testar, a data e o seu aceite.</p>
+<h2>Para que serve</h2>
+<p>Só para convidar você para o teste e pedir a sua opinião depois. Não vendemos a lista e não mandamos propaganda.</p>
+<h2>Quem vê</h2>
+<p>Só nós dois, Natanael e Matheus. A lista fica em uma planilha do Google. Para liberar o teste do Sessão, o e-mail é cadastrado na Play Store.</p>
+<h2>Por quanto tempo</h2>
+<p>Até seis meses depois do fim do teste. Depois disso, a lista é apagada.</p>
+<h2>Para sair da lista</h2>
+<p id="sair">Escreva para <a id="contato" href="#"></a> pedindo para ver, corrigir ou apagar os seus dados.</p>
+<h2>O que este site carrega de fora</h2>
+<p>As letras vêm do Google Fonts, que recebe o seu endereço de internet para entregá-las. O site fica hospedado no GitHub, que registra o endereço de internet de quem visita, por segurança. Não usamos cookies nem medimos a sua visita.</p>
+</main>
+<script src="config.js"></script>
+<script>const c = window.CONFIG.contato, a = document.getElementById('contato'); if (c) { a.textContent = c; a.href = 'mailto:' + c } else { const p = document.getElementById('sair'); p.className = 'falta'; p.textContent = 'Rascunho: falta escolher o e-mail de contato em config.js antes de publicar.' }</script>
+</body>
+</html>
