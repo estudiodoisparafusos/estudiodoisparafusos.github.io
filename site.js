@@ -43,7 +43,7 @@ cine.addEventListener('close', () => { trailer.pause(); trailer.removeAttribute(
 
 /* ---------- lista de testadores ---------- */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, form = $('#lista'), feito = $('#feito'), quer = $$('[name=quer]')
-const dica = () => { $('#d-email').hidden = !quer[0].checked }
+const dica = () => { $('#d-email').hidden = !quer.some(c => c.checked) }
 quer.forEach(c => c.addEventListener('change', dica))
 $$('[data-quer]').forEach(a => a.addEventListener('click', () => { quer.find(c => c.value === a.dataset.quer).checked = true; dica(); erra('quer', '') }))
 const alvo = { quer: quer[0], nome: $('#nome'), email: $('#email'), aceite: $('#aceite') }
