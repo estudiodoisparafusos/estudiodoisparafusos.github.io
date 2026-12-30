@@ -1,4 +1,4 @@
-// As cenas: o que a Cruz, a Fenda, o Lumi e o cérebro aprontam em cada parte da página.
+// As cenas: o que a Cruz, a Fenda, o Claqui e o cérebro aprontam em cada parte da página.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
 document.documentElement.classList.toggle('parado', parado)
 const naTela = (e, margem = 0) => { const r = e.getBoundingClientRect(); return r.bottom > margem && r.top < innerHeight - margem }
@@ -45,18 +45,21 @@ $$('.nome .letra').forEach(l => l.addEventListener('click', async () => { if (pa
   await l.animate([0, 78, 48, 68, 56, 62, 60, 60, -8, 3, 0].map((g, i) => ({ transform: `rotate(${g * lado}deg)`, offset: [0, .13, .22, .31, .4, .48, .55, .82, .9, .95, 1][i] })), { duration: 2300, easing: 'ease-in-out' }).finished; l.style.transformOrigin = o; l.solta = false; dupla.cruz.alvo = null }))
 abertura(); setTimeout(() => deVezEmQuando(topo, 7000, 13000, async () => { if (Math.random() < .55 || !fuga.ja) { fuga.ja = 1; await fuga() } else { await dupla.fenda.diz(sorteia(['Aperta aqui, vai.', 'Tá ouvindo um barulho solto?', 'Eu contei. São dois mesmo.'])); await dupla.cruz.diz(sorteia(['Foca, Fenda.', 'Não dá corda pra Fenda.', 'Já conferi três vezes.'])) } }), 2500)
 
-/* ---------- Sessão: o Lumi vivo e a plateia ---------- */
-const lumi = $('#lumi'), sessao = $('#sessao'); let lu = null
+/* ---------- Sessão: o Claqui em 3D e a plateia ---------- */
+// claqui.mjs é o mesmo do app (gerado, não editar). Sem 3D, ou aberto direto do arquivo, fica a figura parada.
+const claqui = $('#claqui'), sessao = $('#sessao'); let cq = null
 aoVer($('.aparelho'), async () => {
-  try { await Promise.all(['cabeca', 'corpo', 'olhoE', 'olhoD', 'bracoE', 'bracoD', 'maoE', 'maoD', 'furos', 'coracao', 'lenteE', 'lenteD', 'bochechaE', 'bochechaD', 'cachecol', 'cauda0', 'cauda1', 'cauda2', 'cauda3'].map(n => { const i = new Image(); i.src = `img/lumi/${n}.webp`; return i.decode() })) } catch { return }
-  if (!window.acordarLumi) return
-  lu = acordarLumi(lumi, parado); lumi.classList.add('acordado'); aoParar.push(v => lu.acalmar(v)); let vendo = false; const confere = () => lu.presente(vendo && !document.hidden)
-  new IntersectionObserver(([e]) => { vendo = e.isIntersecting; confere() }).observe(lumi); document.addEventListener('visibilitychange', confere)
-  addEventListener('pointermove', e => vendo && !parado && lu.olharPara(e.clientX, e.clientY), { passive: true }); setTimeout(() => { lu.expressar('waving'); lu.acenar(); setTimeout(() => lu.expressar('happy'), 1900) }, 1900)
+  let vivo; try { vivo = (await import('./claqui.mjs')).criarClaqui({}) } catch { return }
+  if (!vivo) return
+  const caixa = document.createElement('span'); caixa.className = 'claqui-vivo'; claqui.append(caixa); let vendo = false
+  const entra = v => { cq = v ? null : vivo; claqui.classList.toggle('acordado', !v); vivo.em(v ? null : caixa, 'happy') }; entra(parado); aoParar.push(entra)
+  new IntersectionObserver(([e]) => { vendo = e.isIntersecting }).observe(claqui)
+  addEventListener('pointermove', e => { if (!vendo || !cq) return; const m = meio(claqui); cq.olhar((e.clientX - m.x) / (innerWidth / 2), (e.clientY - m.topo - m.alt / 3) / (innerHeight / 2)) }, { passive: true })
+  setTimeout(() => claquiFaz('waving', 'acenar', 1900), 1900)
 }, .15)
 let toques = 0, volta
-const lumiFaz = (rosto, gesto, ms = 2200) => { if (!lu) return; lu.expressar(rosto); lu[gesto]?.(); clearTimeout(volta); volta = setTimeout(() => lu.expressar('happy'), ms) }
-lumi.addEventListener('click', () => { comSom(1200); som('lumi', toques); lumiFaz(...[['veryHappy', 'alegrar'], ['laughing', 'festejar'], ['surprised', 'assustar'], ['angry', 'irritar', 2600]][toques++ % 4]) })
+const claquiFaz = (humor, gesto, ms = 2200) => { if (!cq) return; cq.humor(humor); cq[gesto] ? cq[gesto]() : cq.motor.fazer(gesto); clearTimeout(volta); volta = setTimeout(() => cq?.humor('happy'), ms) }
+claqui.addEventListener('click', () => { comSom(1200); som('claqui', toques); claquiFaz(...[['veryHappy', 'alegrar'], ['laughing', 'festejar'], ['surprised', 'assustar'], ['angry', 'irritar', 2600]][toques++ % 4]) })
 const plateia = $('.plateia'), [pc, pf] = ['cruz', 'fenda'].map(q => new Boneco($(`[data-lugar=${q}]`), q)); pc.usa('oculos'); pf.usa('oculos')
 const olhaTela = () => { const m = meio($('.fone')); return innerWidth > 900 ? m : { x: m.x, y: m.topo } }; pc.alvo = pf.alvo = olhaTela
 const balde = $('#balde'); balde.innerHTML = `<svg viewBox="0 0 90 100" aria-hidden="true"><g fill="#efc46a"><circle cx="20" cy="26" r="13"/><circle cx="45" cy="18" r="16"/><circle cx="70" cy="26" r="13"/></g><g fill="#fff8e6"><circle cx="20" cy="22" r="12"/><circle cx="45" cy="13" r="14"/><circle cx="70" cy="22" r="12"/><circle cx="33" cy="26" r="11"/><circle cx="58" cy="27" r="11"/></g><path d="M8 30H82L73 100H17Z" fill="#fff"/><path d="M8 30H23L28 100H17ZM38 30H52L51 100H39ZM67 30H82L73 100H62Z" fill="#e3263a"/></svg>`
@@ -68,7 +71,7 @@ const come = async b => { if (parado) return; const c = dentro(sessao, b.centro(
   if (errou) { soltar(sessao, c.x - 12, c.y - 60, 1, PIPOCA, { vx: 3, sobe: 5 }); await b.ri(800) } else await b.ato(900, (k, p) => { p.fala = Math.abs(Math.sin(k * 14)) * .6; p.sq += .04 * Math.sin(k * 28) }) }
 deVezEmQuando(plateia, 1400, 3400, () => come(sorteia([pc, pf, pf])))
 deVezEmQuando(plateia, 9000, 15000, async () => { await pf.diz(sorteia(['Quem é o culpado?', 'Esse eu já vi. Morre no fim.', 'Aumenta o som!'])); await pc.diz(sorteia(['Fenda, é uma comédia.', 'Shhh!', 'Sem spoiler!'])) })
-const REAGE = { roleta: () => { lumiFaz('curious', 'concordar'); pf.gira(3, 1500); pc.gira(1, 1500) }, match: () => { lumiFaz('winking', 'piscadela'); setTimeout(() => { pc.pulo(60); pf.pulo(90); lumiFaz('veryHappy', 'festejar') }, 2900) }, nota: () => { lumiFaz('proud', 'alegrar'); pf.diz('Dez!').then(() => pc.diz('Sete e meio.')) }, acervo: () => { lumiFaz('excited', 'festejar'); explode(14); pf.danca(); pc.danca() } }
+const REAGE = { roleta: () => { claquiFaz('curious', 'concordar'); pf.gira(3, 1500); pc.gira(1, 1500) }, match: () => { claquiFaz('winking', 'pisca'); setTimeout(() => { pc.pulo(60); pf.pulo(90); claquiFaz('veryHappy', 'festejar') }, 2900) }, nota: () => { claquiFaz('proud', 'alegrar'); pf.diz('Dez!').then(() => pc.diz('Sete e meio.')) }, acervo: () => { claquiFaz('excited', 'festejar'); explode(14); pf.danca(); pc.danca() } }
 const reageCena = (n, toque) => { if (toque) comSom(5000); if (!parado) REAGE[n]?.() }
 
 /* ---------- JellyBrain: geleia viva, cérebro solto e castigos que saem da tela ---------- */

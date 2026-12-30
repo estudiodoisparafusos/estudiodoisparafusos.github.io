@@ -54,9 +54,9 @@ PASSAGENS.ima = (() => { let c, f, car; return async t => {
   c.concorda(); await c.diz('Achei um.', 1200); await f.diz('Fui achada.', 1100); await vai(para, W + 260); for (const o of [c, f, car]) o.some()
 } })()
 
-/* lista → rodapé: o Lumi passa na ponta dos pés */
+/* lista → rodapé: o Claqui passa na ponta dos pés */
 PASSAGENS.pipoca = (() => { let l; return async t => {
-  if (!l) { l = peca(t, '<img class="lumi-anda" src="img/lumi-segurando_pipoca.webp" alt="">', 132, 132); l.tipo = 'fenda'; l.e.style.transformOrigin = '50% 100%'; l.e.addEventListener('pointerdown', () => { comSom(2500); som('lumi', 1); l.diz('Shhh!', 900) }) } l.diz = Boneco.prototype.diz
+  if (!l) { l = peca(t, '<img class="claqui-anda" src="img/claqui-segurando_pipoca.webp" alt="">', 132, 132); l.tipo = 'fenda'; l.e.style.transformOrigin = '50% 100%'; l.e.addEventListener('pointerdown', () => { comSom(2500); som('claqui', 1); l.diz('Shhh!', 900) }) } l.diz = Boneco.prototype.diz
   if (soneca.vai) return; const W = largura(), alvo = Math.min(W - 80, meio(soneca).x + meio(soneca).larg * .5 + 90 * tam()); let pe = 0
   const vai = (a, b, vel = 1) => { const ms = passa(b - a) * 1.25 / vel, u = 330 / vel; return trajeto(ms, (k, s) => { const w = s / u * Math.PI, q = Math.abs(Math.sin(w)); l.poe(a + (b - a) * k, -13 * q, 5 * Math.sin(w)); const n = Math.floor(s / u); if (n !== pe && n % 3 === 0) { som('estala'); soltar(t, l.x, t.chao - 60 * tam(), 1, PIPOCA, { vx: 2, sobe: 5, vida: 900 }) } pe = n }) }
   await vai(W + 90, alvo); if (parado) return; l.poe(alvo); await l.diz('Shhh! Estão dormindo.', 1700); if (soneca.vai) { await vai(alvo, W + 90, 2); return l.some() }

@@ -104,7 +104,7 @@ const quadro = t => {
 requestAnimationFrame(quadro)
 for (const e of ['pointermove', 'pointerdown']) addEventListener(e, ev => Object.assign(ponteiro, { x: ev.clientX, y: ev.clientY, t: performance.now() }), { passive: true })
 const aoParar = []
-const mudaParado = v => { parado = v; document.documentElement.classList.toggle('parado', v); for (const b of elenco) { b.atos.splice(0).forEach(a => a.r()); b.olho = { x: 0, y: 0 }; b.desenha(b.pose(0)) } aoParar.forEach(f => f(v)) }
+const mudaParado = v => { parado = v; document.documentElement.classList.toggle('parado', v); for (const b of elenco) { b.atos.splice(0).forEach(a => a.r()); b.olho = { x: 0, y: 0 }; b.desenha(b.pose(0)) } [...aoParar].forEach(f => f(v)) }   // cópia: quem anda sai da lista ao parar
 
 // coisinhas que voam: pipoca, porcas, confete
 const soltar = (lugar, x, y, n, desenho, { vx = 5, sobe = 11, g = .42, vida = 1500 } = {}) => {
